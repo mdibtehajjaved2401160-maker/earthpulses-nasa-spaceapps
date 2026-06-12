@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EarthPulses – NASA Space Apps Challenge</title>
+    <meta name="description" content="Open‑source project for NASA Space Apps Challenge: concise problem statement, data sources, methods, results, and demo." />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%230c1324' stroke='%232dd4bf' stroke-width='8'/><path d='M30 50H42L48 30L54 70L60 45L64 50H70' stroke='%2310b981' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-[#060b14] text-slate-100 min-h-screen selection:bg-teal-500 selection:text-slate-900 dynamic-glow">
+    <div class="fixed inset-0 bg-[radial-gradient(circle_at_20%_-10%,rgba(45,212,191,0.06),transparent_50%)] pointer-events-none"></div>
+    <div class="fixed inset-0 bg-[radial-gradient(circle_at_80%_90%,rgba(16,185,129,0.06),transparent_50%)] pointer-events-none"></div>
+
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#060b14]/75 border-b border-white/5 transition-all">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+             <svg class="h-10 w-auto" viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="25" cy="25" r="18" fill="url(#logoGlow)" opacity="0.15"/>
+  <circle cx="25" cy="25" r="14" stroke="url(#logoGrad)" stroke-width="2.5" stroke-dasharray="4 2"/>
+  <path d="M12 25H18L21 15L25 35L28 22L30 25H38" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="25" cy="35" r="3" fill="#10b981"/>
+  
+  <text x="52" y="32" fill="#ffffff" font-family="'Inter', sans-serif" font-weight="800" font-size="20" letter-spacing="-0.5">Earth<tspan fill="#2dd4bf">Pulses</tspan></text>
+  
+  <defs>
+    <linearGradient id="logoGrad" x1="11" y1="11" x2="39" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <radialGradient id="logoGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(25 25) scale(18)">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
+            </div>
+            
+            <button class="md:hidden text-slate-200 border border-white/10 rounded-lg px-3 py-1.5 text-sm font-medium hover:bg-white/5" id="hamb" aria-expanded="false" aria-controls="menu">Menu</button>
+            
+    <nav>
+    <ul id="menu" class="hidden md:flex items-center gap-2 text-sm font-semibold text-slate-400">
+        <li>
+            <a class="px-4 py-2 rounded-lg hover:text-teal-400 hover:bg-teal-500/10 border border-transparent hover:border-teal-500/20 transition-all duration-300 block" href="#about">About</a>
+        </li>
+        <li>
+            <a class="px-4 py-2 rounded-lg hover:text-teal-400 hover:bg-teal-500/10 border border-transparent hover:border-teal-500/20 transition-all duration-300 block" href="#data">Data</a>
+        </li>
+        <li>
+            <a class="px-4 py-2 rounded-lg hover:text-teal-400 hover:bg-teal-500/10 border border-transparent hover:border-teal-500/20 transition-all duration-300 block" href="#method">Method</a>
+        </li>
+        <li>
+            <a class="px-4 py-2 rounded-lg hover:text-teal-400 hover:bg-teal-500/10 border border-transparent hover:border-teal-500/20 transition-all duration-300 block" href="#results">Results</a>
+        </li>
+        <li>
+            <a class="px-4 py-2 rounded-lg hover:text-teal-400 hover:bg-teal-500/10 border border-transparent hover:border-teal-500/20 transition-all duration-300 block" href="#demo">Presentation</a>
+        </li>
+        <li>
+            <a class="px-4 py-2 rounded-lg hover:text-teal-400 hover:bg-teal-500/10 border border-transparent hover:border-teal-500/20 transition-all duration-300 block" href="#team">Team</a>
+        </li>
+    </ul>
+</nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 relative z-10">
+        
+        <section class="py-20 text-center max-w-3xl mx-auto">
+            <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-teal-400 bg-teal-500/10 border border-teal-500/20 mb-6">
+                NASA Space Apps Challenge 2025
+            </span>
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400 leading-tight md:leading-none mb-6">
+                Data Pathways to Healthy Cities and Human Settlements
+            </h1>
+            <p class="text-lg text-slate-400 leading-relaxed">
+                Using NASA’s Earth observation data to understand how cities are growing and how that affects human health and well-being. Our solutions help urban planners make cities more sustainable, resilient, and healthier.
+            </p>
+        </section>
+
+
+        <div class="max-w-2xl mx-auto mb-24 rounded-2xl overflow-hidden border border-white/5 shadow-2xl shadow-black/50 group">
+    <img class="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-500" src="./intro.jpeg" alt="Cosmic Earth Visualization">
+</div>
+
+        <section class="py-16 border-t border-white/5" id="about">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-1 h-6 bg-gradient-to-b from-teal-400 to-emerald-500 rounded"></div>
+                <h2 class="text-2xl font-bold tracking-tight text-white">Problem → Approach → Impact</h2>
+            </div>
+            <p class="text-sm text-slate-400 mb-10">The core breakdown of our mission objective.</p>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <article class="bg-[#0c1324] border border-white/5 rounded-xl p-8 hover:border-teal-500/30 hover:bg-[#10192e] transition-all duration-300 relative group overflow-hidden shadow-xl shadow-black/20">
+                    <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-teal-400 to-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Problem</h3>
+                    <p class="text-sm text-slate-400 mb-6 leading-relaxed">Citizen scientists struggle to browse and interpret raw light curves quickly, slowing potential discoveries.</p>
+                    <ul class="space-y-3 text-sm text-slate-200">
+                        <li class="flex items-center gap-2.5"><span class="text-teal-400 font-bold">→</span> Urban Development Risks</li>
+                        <li class="flex items-center gap-2.5"><span class="text-teal-400 font-bold">→</span> Surging Air Pollution</li>
+                        <li class="flex items-center gap-2.5"><span class="text-teal-400 font-bold">→</span> Threats to Human Health</li>
+                    </ul>
+                </article>
+
+                <article class="bg-[#0c1324] border border-white/5 rounded-xl p-8 hover:border-teal-500/30 hover:bg-[#10192e] transition-all duration-300 relative group overflow-hidden shadow-xl shadow-black/20">
+                    <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-teal-400 to-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Approach</h3>
+                    <p class="text-sm text-slate-400 mb-6 leading-relaxed">Client‑side smoothing + peak/trough detection + quality checks. No heavy ML required to start.</p>
+                    <ul class="space-y-3 text-sm text-slate-200">
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">→</span> Control Vehicular Emissions</li>
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">→</span> Strategic Afforestation</li>
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400 font-bold">→</span> Smart Waste Recycling</li>
+                    </ul>
+                </article>
+
+                <article class="bg-[#0c1324] border border-white/5 rounded-xl p-8 hover:border-teal-500/30 hover:bg-[#10192e] transition-all duration-300 relative group overflow-hidden shadow-xl shadow-black/20">
+                    <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-teal-400 to-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Impact</h3>
+                    <p class="text-sm text-slate-400 mb-6 leading-relaxed">Clean air and lesser pollution create a healthier environment, making cities safer and more livable.</p>
+                    <ul class="space-y-3 text-sm text-slate-200">
+                        <li class="flex items-center gap-2.5"><span class="text-teal-400 font-bold">→</span> Pristine Air Quality</li>
+                        <li class="flex items-center gap-2.5"><span class="text-teal-400 font-bold">→</span> Drastic Pollution Drops</li>
+                        <li class="flex items-center gap-2.5"><span class="text-teal-400 font-bold">→</span> Sustainable Settlements</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="py-16 border-t border-white/5" id="data">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-1 h-6 bg-gradient-to-b from-teal-400 to-emerald-500 rounded"></div>
+                <h2 class="text-2xl font-bold tracking-tight text-white">Data Sources</h2>
+            </div>
+            <p class="text-sm text-slate-400 mb-10">Datasets used during the hackathon with live persistent links.</p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-[#0c1324] border border-white/5 rounded-xl p-8 hover:border-teal-500/20 transition-all shadow-xl">
+                    <h3 class="text-lg font-semibold text-white mb-6 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-teal-400"></span> Primary Data
+                    </h3>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-center gap-2"><span class="text-teal-400">→</span> <a href="https://data.nasa.gov/" target="_blank" class="text-teal-400 hover:text-teal-300 font-medium underline underline-offset-4 decoration-teal-500/30 transition-colors">Satellite Imaging (NASA Data Portal)</a></li>
+                        <li class="flex items-center gap-2"><span class="text-teal-400">→</span> <a href="https://worldview.earthdata.nasa.gov/" target="_blank" class="text-teal-400 hover:text-teal-300 font-medium underline underline-offset-4 decoration-teal-500/30 transition-colors">Earthdata Worldview Graphs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="bg-[#0c1324] border border-white/5 rounded-xl p-8 hover:border-emerald-500/20 transition-all shadow-xl">
+                    <h3 class="text-lg font-semibold text-white mb-6 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Secondary Data
+                    </h3>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-center gap-2"><span class="text-emerald-400">→</span> <a href="https://climatetrace.org/" target="_blank" class="text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-4 decoration-emerald-500/30 transition-colors">Climate Trace Emissions Mapping</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 border-t border-white/5" id="method">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-1 h-6 bg-gradient-to-b from-teal-400 to-emerald-500 rounded"></div>
+                <h2 class="text-2xl font-bold tracking-tight text-white">Methodology</h2>
+            </div>
+            <p class="text-sm text-slate-400 mb-10">Our structural workflow algorithm.</p>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-[#0c1324] border border-white/5 rounded-xl p-8 shadow-xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-400 bg-teal-500/5 px-2.5 py-1 rounded border border-teal-500/10 mb-4 inline-block">Step 01</span>
+                    <h3 class="text-lg font-semibold text-white mb-3">Preprocess</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Aggregating and filtering the global multi-spectral environmental review records.</p>
+                </div>
+                <div class="bg-[#0c1324] border border-white/5 rounded-xl p-8 shadow-xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/5 px-2.5 py-1 rounded border border-emerald-500/10 mb-4 inline-block">Step 02</span>
+                    <h3 class="text-lg font-semibold text-white mb-3">Detect</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Isolating high-density anomalies and identifying core structural environmental failure regions.</p>
+                </div>
+                <div class="bg-[#0c1324] border border-white/5 rounded-xl p-8 shadow-xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-teal-400 bg-teal-500/5 px-2.5 py-1 rounded border border-teal-500/10 mb-4 inline-block">Step 03</span>
+                    <h3 class="text-lg font-semibold text-white mb-3">Resolve</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Deploying targeted strategic response paths to neutralize localized environmental degradation.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 border-t border-white/5" id="results">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-1 h-6 bg-gradient-to-b from-teal-400 to-emerald-500 rounded"></div>
+                <h2 class="text-2xl font-bold tracking-tight text-white">Results & Impact</h2>
+            </div>
+            <p class="text-sm text-slate-400 mb-10">Tangible outcomes generated by our analytical model.</p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-gradient-to-br from-[#0c1324] to-[#111e36] border border-white/5 rounded-xl p-8 shadow-xl">
+                    <h3 class="text-lg font-semibold text-white mb-4">Immediate Outcomes</h3>
+                    <p class="text-sm text-slate-300 font-medium bg-white/5 rounded-lg p-3.5 border-l-2 border-teal-400 mb-3">• Rapid Improvement in Public Health indices.</p>
+                    <p class="text-sm text-slate-300 font-medium bg-white/5 rounded-lg p-3.5 border-l-2 border-teal-400">• Direct Increase in local crop yields and vegetation health.</p>
+                </div>
+                <div class="bg-gradient-to-br from-[#0c1324] to-[#111e36] border border-white/5 rounded-xl p-8 shadow-xl">
+                    <h3 class="text-lg font-semibold text-white mb-4">Ecological Impact</h3>
+                    <p class="text-sm text-slate-300 font-medium bg-white/5 rounded-lg p-3.5 border-l-2 border-emerald-400 mb-3">• Measurable decrease in active Urban Heat Islands.</p>
+                    <p class="text-sm text-slate-300 font-medium bg-white/5 rounded-lg p-3.5 border-l-2 border-emerald-400">• Accelerated expansion of localized greenery canopy metrics.</p>
+                </div>
+            </div>
+        </section>
+
+<section class="py-16 border-t border-white/5" id="demo">
+    <div class="flex items-center gap-3 mb-2">
+        <div class="w-1 h-6 bg-gradient-to-b from-teal-400 to-emerald-500 rounded"></div>
+        <h2 class="text-2xl font-bold tracking-tight text-white">Project Demonstration</h2>
+    </div>
+    <p class="text-sm text-slate-400 mb-10">Watch our final system walkthrough presentation video.</p>
+    
+    <div class="max-w-4xl mx-auto rounded-2xl border border-white/5 overflow-hidden aspect-video bg-black shadow-2xl">
+        <video class="w-full h-full object-cover" controls preload="metadata" poster="./intro.jpeg">
+            <source src="./Presentation.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+</section>
+
+        <section class="py-16 border-t border-white/5" id="team">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-1 h-6 bg-gradient-to-b from-teal-400 to-emerald-500 rounded"></div>
+                <h2 class="text-2xl font-bold tracking-tight text-white">Mission Crew</h2>
+            </div>
+            <p class="text-sm text-slate-400 mb-10">The engineers and analysts behind EarthPulses.</p>
+
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <article class="bg-[#0c1324] border border-white/5 rounded-xl p-6 shadow-xl hover:bg-[#10192e] transition-colors">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-400 to-emerald-400 flex items-center justify-center font-bold text-slate-900 text-sm shadow-lg shadow-teal-500/10">SZ</div>
+                        <div class="flex flex-col">
+                            <strong class="text-white text-base">Shuja-uz-Zaman</strong>
+                            <span class="text-xs text-teal-400 font-semibold mt-0.5">Mission Commander</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Directed the entire project lifecycle and guided the team towards the deployment mission.</p>
+                </article>
+
+                <article class="bg-[#0c1324] border border-white/5 rounded-xl p-6 shadow-xl hover:bg-[#10192e] transition-colors">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-400 to-emerald-400 flex items-center justify-center font-bold text-slate-900 text-sm shadow-lg shadow-teal-500/10">MI</div>
+                        <div class="flex flex-col">
+                            <strong class="text-white text-base">Md Ibtehaj Iqbal</strong>
+                            <span class="text-xs text-teal-400 font-semibold mt-0.5">Digital Architect</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Handled system cloud framework, responsive UI code architecture, and deployment management.</p>
+                </article>
+
+                <article class="bg-[#0c1324] border border-white/5 rounded-xl p-6 shadow-xl hover:bg-[#10192e] transition-colors">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-400 to-emerald-400 flex items-center justify-center font-bold text-slate-900 text-sm shadow-lg shadow-teal-500/10">SF</div>
+                        <div class="flex flex-col">
+                            <strong class="text-white text-base">Sana Fatima</strong>
+                            <span class="text-xs text-emerald-400 font-semibold mt-0.5">Head Data Explorer</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Managed and supervised all satellite data research, validation, and analytics.</p>
+                </article>
+
+                <article class="bg-[#0c1324] border border-white/5 rounded-xl p-6 shadow-xl hover:bg-[#10192e] transition-colors">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-400 to-emerald-400 flex items-center justify-center font-bold text-slate-900 text-sm shadow-lg shadow-teal-500/10">FK</div>
+                        <div class="flex flex-col">
+                            <strong class="text-white text-base">Fatima Kousar</strong>
+                            <span class="text-xs text-emerald-400 font-semibold mt-0.5">Creative Presenter</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Crafted, animated, and designed the entire pitch presentation deck visual narrative.</p>
+                </article>
+
+                <article class="bg-[#0c1324] border border-white/5 rounded-xl p-6 shadow-xl hover:bg-[#10192e] transition-colors">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-400 to-emerald-400 flex items-center justify-center font-bold text-slate-900 text-sm shadow-lg shadow-teal-500/10">SM</div>
+                        <div class="flex flex-col">
+                            <strong class="text-white text-base">Samaviya</strong>
+                            <span class="text-xs text-teal-400 font-semibold mt-0.5">Design & Research</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Provided core analytical support in asset slide formatting and dataset documentation.</p>
+                </article>
+            </div>
+        </section>
+        <!-- TCF College Tribute Section -->
+        <section class="py-12 mt-12 border-t border-white/5 relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c1324] via-[#0d172e] to-[#0a101f] p-8 md:p-10 shadow-2xl">
+            <!-- Subtle background glowing ring for premium aesthetic -->
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="max-w-3xl mx-auto text-center relative z-10">
+                <!-- Academic/Heart Icon Blend -->
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-400 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-emerald-500/10 animate-pulse">
+                    <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                </div>
+                
+                <h3 class="text-xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300 mb-4">
+                    Our Roots & Heart: A Tribute to TCF College
+                </h3>
+                
+                <p class="text-sm md:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto font-medium italic mb-4">
+                    "Every single member of this mission crew is a proud product of TCF College. We didn't just learn equations and formulas within your walls; we learned to dream without boundaries."
+                </p>
+                
+                <p class="text-xs md:text-sm text-slate-400 leading-relaxed max-w-xl mx-auto">
+                    This project for the NASA Space Apps Challenge is a reflection of the dedication, love, and world-class guidance our teachers invested in us. We are, and always will be, the seeds grown from your soil, aiming for the stars. Thank you, TCF!
+                </p>
+                
+                <div class="mt-6 flex items-center justify-center gap-2 text-xs font-semibold tracking-wider uppercase text-emerald-400/80">
+                    <span>TCF Blood</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+                    <span>Grown to Lead</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+                    <span>Airing High</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-20 border-t border-white/5 bg-[#0a101f]/50 py-10 text-center text-sm text-slate-500">
+        <div class="max-w-6xl mx-auto px-6">
+            <b>Made for Space Apps. © 2025 by IS Engineering Team.</b>
+        </div>
+    </footer>
+
+    <script>
+        // Responsive Menu Toggle logic using Tailwind classes
+        const hamb = document.getElementById('hamb');
+        const menu = document.getElementById('menu');
+        hamb?.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            // Styled floating mobile popover state layout seamlessly
+            menu.classList.toggle('flex');
+            menu.classList.toggle('flex-col');
+            menu.classList.toggle('absolute');
+            menu.classList.toggle('right-6');
+            menu.classList.toggle('top-24');
+            menu.classList.toggle('bg-[#0c1324]');
+            menu.classList.toggle('p-6');
+            menu.classList.toggle('rounded-xl');
+            menu.classList.toggle('border');
+            menu.classList.toggle('border-white/10');
+            menu.classList.toggle('shadow-2xl');
+            menu.classList.toggle('w-48');
+        });
+
+        // Smooth Scrolling setup
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const id = a.getAttribute('href').slice(1); 
+                const el = document.getElementById(id);
+                if (el) { 
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
